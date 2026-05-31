@@ -1,0 +1,19 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Juegos: lectura pública (app principal), escritura solo admin autenticado
+    match /games/{gameId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.token.admin == true;
+      allow update: if request.auth != null && request.auth.token.admin == true;
+      allow delete: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Todo lo demás: bloqueado por defecto
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

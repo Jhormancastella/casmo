@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  
+  <title>Admin | casmo</title>
+  <meta name="description" content="Panel de administracion para casmo">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <link rel="icon" type="image/png" sizes="512x512" href="img/0001.png">
+  <link rel="apple-touch-icon" href="img/0001.png">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Header Admin -->
+  <header class="site-header">
+    <div class="container header-content">
+      <h1 class="logo"><img src="img/0001.png" alt="casmo" class="logo-img"> Admin casmo</h1>
+      <nav class="nav-links">
+        <a href="index.html">← Volver a Juegos</a>
+        <button id="logout-btn" class="btn-logout">Cerrar Sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    
+    <!-- Formulario para agregar/editar juego -->
+    <div class="admin-layout">
+      <div class="admin-card form-card">
+        <h2 id="form-title">✨ Agregar Juego</h2>
+        
+        <form id="game-form" class="admin-form">
+          <input type="hidden" id="game-id">
+          
+          <div class="form-group">
+            <label for="title">Título *</label>
+            <input type="text" id="title" required placeholder="Nombre del juego" maxlength="100">
+          </div>
+          
+          <div class="form-group">
+            <label for="description">Descripción *</label>
+            <textarea id="description" required placeholder="Describe el juego..." rows="3" maxlength="300"></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="imageUrl">URL de Imagen *</label>
+            <input type="url" id="imageUrl" required placeholder="https://...">
+            <small>800x500px recomendado</small>
+          </div>
+          
+          <div class="form-group">
+            <label for="gameUrl">URL del Juego *</label>
+            <input type="url" id="gameUrl" required placeholder="https://juego...">
+            <small>Enlace HTTPS directo</small>
+          </div>
+          
+          <div class="form-group">
+            <label>Plataformas *</label>
+            <div class="checkbox-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="isMobile">
+                <span class="checkmark"></span>
+                📱 Móvil
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="isDesktop">
+                <span class="checkmark"></span>
+                💻 Escritorio
+              </label>
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="submit-btn">💾 Guardar</button>
+            <button type="button" class="btn-secondary hidden" id="cancel-edit">Cancelar</button>
+          </div>
+          <p id="form-error" class="error-msg" role="alert"></p>
+          <p id="form-success" class="success-msg" role="status"></p>
+        </form>
+      </div>
+
+      <!-- Lista de juegos -->
+      <div class="admin-card list-card">
+        <h2>📋 Juegos Registrados</h2>
+        <div id="games-list" class="games-list">
+          <div class="loading">Cargando...</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Panel Admin • casmo</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

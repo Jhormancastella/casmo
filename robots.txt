@@ -1,0 +1,15 @@
+# robots.txt para casmo
+# https://casmo-a49a7.firebaseapp.com/robots.txt
+
+User-agent: *
+Allow: /
+
+# Bloquear panel de administración de indexación
+Disallow: /admin.html
+Disallow: /css/
+Disallow: /js/
+Disallow: /assets/
+Disallow: /img/
+
+# Sitemap
+Sitemap: https://casmo-a49a7.firebaseapp.com/sitemap.xml

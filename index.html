@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  
+  <!-- SEO Básico -->
+  <title>casmo | Juegos para pasar el rato</title>
+  <meta name="description" content="Descubre y juega los mejores juegos web en casmo. Juegos casuales para movil y escritorio.">
+  <meta name="keywords" content="juegos web, juegos online, juegos casuales, pasar el rato, html5 games, mobile games">
+  <meta name="author" content="casmo">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://casmo-a49a7.firebaseapp.com/">
+  <meta property="og:title" content="casmo | Juegos para pasar el rato">
+  <meta property="og:description" content="Álbum de juegos web: explora, juega y comparte. Compatible con móvil y escritorio.">
+  <meta property="og:image" content="/img/og-preview.jpg">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="casmo | Juegos para pasar el rato">
+  <meta property="twitter:description" content="Juegos web casuales para disfrutar en cualquier momento.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="512x512" href="img/0001.png">
+  <link rel="apple-touch-icon" href="img/0001.png">
+
+  <!-- Google Fonts: tipografía retro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "casmo",
+    "description": "Juegos para pasar el rato",
+    "url": "https://casmo-a49a7.firebaseapp.com/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://casmo-a49a7.firebaseapp.com/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-content">
+      <h1 class="logo"><img src="img/0001.png" alt="casmo" class="logo-img"> casmo</h1>
+      <p class="slogan">Juegos para pasar el rato</p>
+      <nav class="nav-links">
+        <a href="#juegos">Juegos</a>
+        <!-- Toggle modo claro/oscuro -->
+        <button id="btn-theme" class="btn-theme" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
+        <button id="btn-admin-modal" class="btn-admin">Admin 🔐</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Filtros -->
+    <section class="filters" aria-label="Filtros de juegos">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="mobile">📱 Móvil</button>
+      <button class="filter-btn" data-filter="desktop">💻 Escritorio</button>
+    </section>
+
+    <!-- Grid de Juegos -->
+    <section id="juegos" class="games-grid" aria-live="polite">
+      <div class="loading-container">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Cargando juegos...</p>
+      </div>
+    </section>
+
+    <!-- Paginación -->
+    <nav id="pagination" class="pagination" aria-label="Paginación de juegos"></nav>
+  </main>
+
+  <!-- Modal de Detalles del Juego -->
+  <dialog id="game-modal" class="game-modal" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Cerrar modal">&times;</button>
+      <div class="modal-image-wrapper">
+        <img id="modal-image" src="" alt="" class="modal-image">
+      </div>
+      <div class="modal-body">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <p id="modal-description" class="modal-description"></p>
+        <div class="modal-meta">
+          <span id="modal-mobile" class="badge mobile">📱 Móvil</span>
+          <span id="modal-desktop" class="badge desktop">💻 Escritorio</span>
+        </div>
+        <a id="modal-play" href="#" target="_blank" rel="noopener noreferrer" class="btn-play">
+          ▶ Jugar Ahora
+        </a>
+      </div>
+    </div>
+    <div class="modal-backdrop"></div>
+  </dialog>
+
+  <!-- Modal Admin -->
+  <dialog id="admin-modal" class="admin-modal" aria-labelledby="admin-modal-title">
+    <div class="admin-modal-content">
+      <button class="modal-close" aria-label="Cerrar modal">&times;</button>
+      <h2 id="admin-modal-title" class="admin-modal-title">Acceso Admin</h2>
+      <p class="login-hint">Ingresa con tu cuenta para administrar juegos</p>
+      <div id="admin-login-form">
+        <div class="form-group">
+          <label for="admin-email">Email</label>
+          <input type="email" id="admin-email" required 
+                 placeholder="admin@casmo.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Contraseña</label>
+          <input type="password" id="admin-password" required 
+                 placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <div class="admin-modal-actions">
+          <button id="btn-admin-login" class="btn-primary">Iniciar Sesión</button>
+        </div>
+        <p id="admin-login-error" class="error-msg" role="alert"></p>
+        <p id="admin-login-success" class="success-msg" role="status"></p>
+      </div>
+    </div>
+    <div class="modal-backdrop"></div>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> casmo. Todos los derechos reservados.</p>
+      <p class="footer-note">Hecho con ❤️ para pasar el rato</p>
+    </div>
+  </footer>
+
+  <!-- Scripts (Módulos ES6) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
